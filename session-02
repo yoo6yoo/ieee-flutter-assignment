@@ -1,0 +1,12 @@
+void main() {
+  final String name = 'Ayatullah Mohamed';
+  final String college = 'Faculty of Engineering AI program';
+  final int yearofbirth = 2006;
+  final int currentyear = 2026;
+  int age = currentyear - yearofbirth;
+  String bio = 'Hi, I am $name. I am $age years old and I am learning Dart to build mobile apps.';
+  print('Name: $name');
+  print('Age: $age');
+  print('College: $college');
+  print('Bio: $bio');
+}

@@ -1,0 +1,33 @@
+List getDifferent(List list) {
+  return list.toSet().toList();
+}
+
+Map getCounts(List list) {
+  Map counts = {};
+  for (var name in list) {
+    counts[name] = (counts[name] ?? 0) + 1;
+  }
+  return counts;
+}
+
+List getRegulars(Map counts, [int min = 3]) {
+  return counts.keys.where((name) => counts[name] >= min).toList();
+}
+
+void main() {
+  List signIns = [
+    'Mona', 'Omar', 'Salma', 'Omar', 'Youssef', 'Salma', 'Youssef',
+    'Hana', 'Mona', 'Mona', 'Hana', 'Salma', 'Karim',
+  ];
+
+  print('Sign-ins this month: ${signIns.length}');
+  print('Different members: ${getDifferent(signIns).length}');
+
+  Map counts = getCounts(signIns);
+  counts.forEach((name, count) => print('$name: $count'));
+
+  print('Regulars (3 or more): ${getRegulars(counts)}');
+  print('Regulars (2 or more): ${getRegulars(counts, 2)}');
+  print('Karim came: ${signIns.contains('Karim')}');
+  print('Nour came: ${signIns.contains('Nour')}');
+}

@@ -1,0 +1,38 @@
+double calculateGPA(List courses) {
+  double totalPoints = 0;
+  int totalHours = 0;
+
+  for (var course in courses) {
+    totalPoints += course['hours'] * course['points'];
+    totalHours += course['hours'] as int;
+  }
+
+  return totalPoints / totalHours;
+}
+
+void printTranscript(List courses, [String studentName = 'Student']) {
+  print('Transcript for $studentName');
+
+  int number = 1;
+  for (var course in courses) {
+    print('$number. ${course['name']} | ${course['hours']} hours | ${course['points']}');
+    number++;
+  }
+
+  double gpa = calculateGPA(courses);
+  print('GPA: ${gpa.toStringAsFixed(2)}');
+}
+
+void main() {
+  List courses = [
+    {'name': 'Programming', 'hours': 3, 'points': 4.0},
+    {'name': 'Calculus', 'hours': 4, 'points': 3.7},
+    {'name': 'Physics', 'hours': 3, 'points': 3.0},
+    {'name': 'English', 'hours': 2, 'points': 2.7},
+  ];
+
+  printTranscript(courses, 'Mona Hassan');
+
+  courses.add({'name': 'Statistics', 'hours': 3, 'points': 2.7});
+  printTranscript(courses);
+}
